@@ -1,0 +1,79 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# .gitignore for Workzone Perception
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Claude Code editor files (never commit) ──────────────────────────────────
+.claude/
+
+# ── PDF files (copyright material) ───────────────────────────────────────────
+*.pdf
+
+# ── Local learning / reference documents (personal use only) ─────────────────
+INTERVIEW_PREP.md
+MODEL_REFERENCE.md
+HOW_TO_RUN.md
+ML_TERMS.html
+object_detection/BEGINNERS_WALKTHROUGH.md
+semantic_segmentation/BEGINNERS_WALKTHROUGH.md
+
+# ── simple_train output directory ────────────────────────────────────────────
+**/simple_results/
+
+# ── Cloned third-party repositories ─────────────────────────────────────────
+# mmdetection3d and mmsegmentation are cloned locally for reproducibility but
+# they are large (~500 MB each) and already tracked by their own upstream repos.
+object_detection/mmdetection3d/
+semantic_segmentation/mmsegmentation/
+
+# ── Trained model checkpoints ────────────────────────────────────────────────
+# .pth files can exceed several GB. Store them on a shared drive or use
+# model registry (e.g. DVC, W&B) instead of Git.
+**/checkpoints/**/*.pth
+**/checkpoints/**/*.pkl
+**/work_dirs/
+
+# ── Dataset files ─────────────────────────────────────────────────────────────
+# Raw data and processed data should never be versioned in Git.
+# Use the data preparation scripts to regenerate from the original RZDG dataset.
+**/data/kitti/
+**/data/rzdg_seg/
+data/
+
+# ── Large prediction / result binaries ───────────────────────────────────────
+# .pkl output from mmdetection3d test.py can be several GB.
+**/results/**/*.pkl
+**/results/**/*.bin
+
+# ── Python cache and compiled files ──────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Conda / virtual environments ─────────────────────────────────────────────
+envs/
+*.env
+.venv/
+venv/
+
+# ── Jupyter notebooks (keep .py scripts instead) ─────────────────────────────
+*.ipynb
+.ipynb_checkpoints/
+
+# ── Editor and OS artifacts ──────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Temporary files ───────────────────────────────────────────────────────────
+*.tmp
+*.log
+*.out
